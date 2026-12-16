@@ -417,7 +417,6 @@ header:not(.scrolled){background:rgba(251,244,238,.96);box-shadow:0 1px 0 var(--
   .hero-content{grid-template-columns:1fr;gap:24px}
   .hero .stats{justify-content:flex-start;gap:22px;flex-wrap:wrap}
 }
-@media(prefers-reduced-motion:reduce){.paper-preloader{display:none!important}.hero-content{opacity:1;transform:none}}
 </style></head><body>
 <div class="paper-preloader" id="paperPreloader" aria-hidden="true">
   <div class="pp-stage">
@@ -982,13 +981,12 @@ if(cameraCursor&&matchMedia('(hover:hover) and (pointer:fine)').matches){
  var pre=document.getElementById('paperPreloader');
  var hero=document.getElementById('heroSection');
  var cards=pre?pre.querySelectorAll('.pp-card'):[];
- var reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
  function finishIntro(){
   document.body.style.overflow='';
   if(hero)hero.classList.add('hero-ready');
   if(pre){pre.classList.add('is-done');setTimeout(function(){pre.style.display='none'},750);}
  }
- if(!pre||reduced){finishIntro();}
+ if(!pre){finishIntro();}
  else{
   document.body.style.overflow='hidden';
   setTimeout(function(){pre.classList.add('step-gap');},420);
@@ -1003,7 +1001,7 @@ if(cameraCursor&&matchMedia('(hover:hover) and (pointer:fine)').matches){
  /* WebGL Cloth Wind + Cursor Effect */
  var canvas=document.getElementById('heroClothCanvas');
  var img=document.getElementById('heroImg');
- if(!canvas||!img||reduced)return;
+ if(!canvas||!img)return;
  var gl=canvas.getContext('webgl',{alpha:true,antialias:true});
  if(!gl)return;
  var vsSrc='attribute vec2 a_pos;varying vec2 v_uv;void main(){v_uv=a_pos*0.5+0.5;v_uv.y=1.0-v_uv.y;gl_Position=vec4(a_pos,0.0,1.0);}';
