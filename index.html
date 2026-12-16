@@ -23,6 +23,7 @@ em,i,.hero h1 em,.marquee div{font-style:normal!important}
 .btn.white{background:#fff;color:var(--ink);border-color:#fff}
 /* header */
 header#hdr:not(.scrolled){background:transparent!important;box-shadow:none!important;color:#fff!important}
+header#hdr:not(.scrolled) .topbar{display:none!important}
 header#hdr:not(.scrolled) .links button{color:#fff!important}
 header#hdr.scrolled{background:rgba(251,244,238,.96)!important;color:var(--ink)!important;backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 22px;max-width:1350px;margin:auto}
@@ -1112,7 +1113,7 @@ if(cameraCursor&&matchMedia('(hover:hover) and (pointer:fine)').matches){
    }
   }
 
-  if(t>=3550&&hero&&!hero.classList.contains('hero-ready')){hero.classList.add('hero-ready');}
+  if(t>=3550&&hero&&!hero.classList.contains('hero-ready')){finishIntro();return;}
   if(t<3950){requestAnimationFrame(tick);}
   else{finishIntro();}
  }
