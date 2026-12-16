@@ -383,29 +383,22 @@ header:not(.scrolled){background:rgba(251,244,238,.96);box-shadow:0 1px 0 var(--
 .pp-frame{position:absolute;left:50%;top:50%;width:260px;height:340px;transform:translate(-50%,-50%) scale(.82);opacity:0;z-index:10;transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .45s ease,width .85s cubic-bezier(.76,0,.24,1),height .85s cubic-bezier(.76,0,.24,1),border-radius .85s ease}
 .paper-preloader.step-gap .pp-frame{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .paper-preloader.step-zoom .pp-frame{width:100vw;height:100svh;transform:translate(-50%,-50%) scale(1);border-radius:0}
-/* Tiff Loading Animation — 14-Strip Diagonal Curl + Wordmark Split */
-.ir-loader{position:fixed;inset:0;z-index:200;overflow:hidden;background:radial-gradient(ellipse at 78% 78%,#a61e22 0%,#701010 38%,#280000 78%,#000 100%);display:flex;align-items:center;justify-content:center;pointer-events:auto;transition:opacity .55s ease,visibility .55s ease}
+/* Tiff Loading Animation — Crimson-to-Black + Wordmark Split + 3D Fanned Stack + Full-Viewport Expand */
+.ir-loader{position:fixed;inset:0;z-index:200;overflow:hidden;background:radial-gradient(ellipse at 78% 78%,#e60000 0%,#680000 38%,#1a0000 72%,#000 100%);display:flex;align-items:center;justify-content:center;pointer-events:auto;transition:opacity .5s ease,visibility .5s ease}
 .ir-loader.is-done{opacity:0;visibility:hidden;pointer-events:none}
 .ir-wordmark-wrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding:0 4vw}
 .ir-wordmark{display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue",sans-serif;font-size:clamp(46px,10vw,136px);line-height:1;letter-spacing:-.02em;color:#fff;white-space:nowrap;user-select:none}
 .ir-half{display:inline-flex;will-change:transform}
 .ir-letter-mask{display:inline-block;padding:.14em 0;margin:-.14em 0;overflow:hidden}
-.ir-letter{display:inline-block;transform:translate3d(0,1.6em,0);will-change:transform}
+.ir-letter{display:inline-block;transform:translate3d(0,1.4em,0);will-change:transform}
 .ir-space{display:inline-block;width:.22em}
 .ir-box{display:inline-block;width:0;height:.72em;overflow:hidden;vertical-align:middle;flex:none}
 .ir-caption{margin-top:18px;font-family:Nunito,system-ui,sans-serif;font-size:clamp(12px,1.2vw,15px);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.78);opacity:0;transform:translate3d(0,12px,0);will-change:transform,opacity;text-align:center}
 .ir-stack{position:fixed;z-index:3;perspective:1200px;pointer-events:none;will-change:opacity}
-.ir-card{position:absolute;inset:0;opacity:0;will-change:transform,opacity;transform-style:preserve-3d}
-.ir-media{position:fixed;z-index:4;opacity:0;pointer-events:none;will-change:transform,opacity,clip-path;transform-style:preserve-3d;overflow:hidden}
-.ir-paper-sheet{position:absolute;left:-50%;top:-50%;width:200%;height:200%;perspective:1000px;transform:rotate(35deg)}
-.ir-media .ir-paper-sheet{perspective:2000px}
-.ir-strip{position:absolute;overflow:hidden;transform-origin:50% 0;left:0;width:100%;will-change:transform}
-.ir-strip-inner{position:absolute;left:0;width:100%}
-.ir-strip-rot{position:absolute;left:25%;top:25%;width:50%;height:50%;overflow:hidden;transform:rotate(-35deg)}
-.ir-strip-rot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.ir-frame{position:absolute;inset:0;box-shadow:inset 0 0 0 max(3px,.45vw) rgba(255,255,255,.92);pointer-events:none}
-.ir-hero-flat{position:absolute;inset:0;opacity:0;overflow:hidden}
-.ir-hero-flat img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.72) contrast(1.04)}
+.ir-card{position:absolute;inset:0;opacity:0;border-radius:4px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.55),inset 0 0 0 3px rgba(255,255,255,.92);will-change:transform,opacity}
+.ir-card img{width:100%;height:100%;object-fit:cover;display:block}
+.ir-media{position:fixed;z-index:4;opacity:0;pointer-events:none;overflow:hidden;box-shadow:inset 0 0 0 3px rgba(255,255,255,.92);will-change:transform,opacity}
+.ir-media img{width:100%;height:100%;object-fit:cover;display:block}
 @media(prefers-reduced-motion:reduce){.ir-loader,.ir-stack,.ir-media{display:none!important}.hero-content{opacity:1!important;transform:none!important}}
 
 .hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:100svh;padding:110px 6vw 52px;overflow:hidden;background:#12090a;color:#fbf4ee;isolation:isolate}
@@ -438,21 +431,17 @@ header:not(.scrolled){background:rgba(251,244,238,.96);box-shadow:0 1px 0 var(--
 }
 </style></head><body>
 
-<div class="paper-preloader" id="paperPreloader" aria-hidden="true">
-  <div class="pp-stage">
-    <div class="pp-wordmark">
-      <span class="pp-word left">BEYOND</span>
-      <span class="pp-word right">THE LENS</span>
+<div class="ir-loader" id="irLoader" aria-hidden="true">
+  <div class="ir-wordmark-wrap">
+    <div class="ir-wordmark" aria-label="BEYOND THE LENS">
+      <span class="ir-half" data-ir="half-start"></span>
+      <span class="ir-box" data-ir="box"></span>
+      <span class="ir-half" data-ir="half-end"></span>
     </div>
-    <div class="pp-frame">
-      <div class="pp-card" style="--tilt:-6deg"><img src="assets/img-04.jpg" alt=""></div>
-      <div class="pp-card" style="--tilt:5deg"><img src="assets/img-03.jpg" alt=""></div>
-      <div class="pp-card" style="--tilt:-4deg"><img src="assets/img-05.jpg" alt=""></div>
-      <div class="pp-card" style="--tilt:6deg"><img src="assets/img-06.jpg" alt=""></div>
-      <div class="pp-card" style="--tilt:-3deg"><img src="assets/img-07.jpg" alt=""></div>
-      <div class="pp-card is-last" style="--tilt:0deg"><img src="assets/img-02.jpg" alt=""></div>
-    </div>
+    <p class="ir-caption" data-ir="intro-caption">Food · Product · Interior — Mumbai</p>
   </div>
+  <div class="ir-stack" data-ir="stack"></div>
+  <div class="ir-media" data-ir="media"><img src="assets/img-02.jpg" alt=""></div>
 </div><div class="topbar">✦ Christmas content season is here — Christmas Duo backdrops ₹1,899 · workshop slots before 25 Dec<button onclick="goChristmas()">See Christmas Picks →</button></div><nav class="nav">
 <a class="logo" href="#" onclick="go('home');return false" aria-label="Beyond The Lens — home"><img src="assets/img-01.png" alt="Beyond The Lens Store logo" loading="eager" decoding="async"></a>
 <div class="links" id="links">
@@ -993,27 +982,138 @@ if(cameraCursor&&matchMedia('(hover:hover) and (pointer:fine)').matches){
  document.addEventListener('pointerleave',function(e){if(e.target===document)cameraCursor.classList.remove('is-visible')});
 }
 
-/* Paper Hero Preloader */
+/* Tiff Loading Animation — Fast GPU-accelerated 6-phase timeline */
 (function(){
- var pre=document.getElementById('paperPreloader');
+ var loader=document.getElementById('irLoader');
  var hero=document.getElementById('heroSection');
- var cards=pre?pre.querySelectorAll('.pp-card'):[];
  function finishIntro(){
   document.body.style.overflow='';
   if(hero)hero.classList.add('hero-ready');
-  if(pre){pre.classList.add('is-done');setTimeout(function(){pre.style.display='none'},750);}
+  if(loader){loader.classList.add('is-done');setTimeout(function(){loader.style.display='none'},550);}
  }
- if(!pre){finishIntro();}
- else{
-  document.body.style.overflow='hidden';
-  setTimeout(function(){pre.classList.add('step-gap');},420);
-  cards.forEach(function(c,i){
-   setTimeout(function(){c.classList.add('is-in');},780+i*230);
-  });
-  var zoomAt=780+cards.length*230+240;
-  setTimeout(function(){pre.classList.add('step-zoom');},zoomAt);
-  setTimeout(finishIntro,zoomAt+820);
+ if(!loader||window.matchMedia('(prefers-reduced-motion: reduce)').matches){finishIntro();return;}
+
+ document.body.style.overflow='hidden';
+ var halfStart=loader.querySelector('[data-ir="half-start"]');
+ var halfEnd=loader.querySelector('[data-ir="half-end"]');
+ var box=loader.querySelector('[data-ir="box"]');
+ var caption=loader.querySelector('[data-ir="intro-caption"]');
+ var stackEl=loader.querySelector('[data-ir="stack"]');
+ var mediaEl=loader.querySelector('[data-ir="media"]');
+
+ var letters=[];
+ function buildWord(text,container){
+  for(var i=0;i<text.length;i++){
+   var ch=text[i];
+   if(ch===' '){var sp=document.createElement('span');sp.className='ir-space';container.appendChild(sp);continue;}
+   var mask=document.createElement('span');mask.className='ir-letter-mask';
+   var span=document.createElement('span');span.className='ir-letter';span.textContent=ch;
+   mask.appendChild(span);container.appendChild(mask);letters.push(span);
+  }
  }
+ buildWord('BEYOND',halfStart);
+ buildWord('THE LENS',halfEnd);
+
+ var cardSpecs=[
+  {src:'assets/img-04.jpg',tx:-4,ty:3,rot:-11.5,dir:-1},
+  {src:'assets/img-03.jpg',tx:5,ty:-3,rot:9.2,dir:1},
+  {src:'assets/img-05.jpg',tx:-2,ty:-4,rot:-5.75,dir:-1},
+  {src:'assets/img-06.jpg',tx:3,ty:4,rot:13.225,dir:1}
+ ];
+ var cards=cardSpecs.map(function(sp){
+  var el=document.createElement('div');el.className='ir-card';
+  var im=document.createElement('img');im.src=sp.src;im.alt='';
+  el.appendChild(im);stackEl.appendChild(el);
+  return{el:el,spec:sp};
+ });
+
+ function easeOutExpo(t){return t>=1?1:1-Math.pow(2,-10*t);}
+ function easeInOutCubic(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+ function clamp01(v){return v<0?0:v>1?1:v;}
+
+ var start=null;
+ function tick(now){
+  if(!start)start=now;
+  var t=now-start;
+  var vw=window.innerWidth, vh=window.innerHeight;
+  var slotH=box.getBoundingClientRect().height||62;
+  var slotW=slotH*(16/9);
+
+  /* Phase 1: Staggered letter rise (80ms - 850ms) + caption fade */
+  for(var i=0;i<letters.length;i++){
+   var lp=clamp01((t-(80+i*38))/520);
+   letters[i].style.transform='translate3d(0,'+((1-easeOutExpo(lp))*1.4).toFixed(4)+'em,0)';
+  }
+  var cp=clamp01((t-220)/480);
+  caption.style.opacity=(t>3100?1-clamp01((t-3100)/320):cp).toFixed(3);
+  caption.style.transform='translate3d(0,'+((1-easeOutExpo(cp))*12).toFixed(2)+'px,0)';
+
+  /* Phase 2: Center wordmark split (800ms - 1280ms) */
+  var sp=clamp01((t-800)/480);
+  var se=easeInOutCubic(sp);
+  box.style.width=(slotW*se).toFixed(2)+'px';
+  var shiftEm=0.05*se;
+  var exitP=clamp01((t-3150)/650);
+  var exitPx=easeInOutCubic(exitP)*(vw*0.65);
+  halfStart.style.transform='translate3d(calc(-'+shiftEm.toFixed(4)+'em - '+exitPx.toFixed(1)+'px),0,0)';
+  halfEnd.style.transform='translate3d(calc('+shiftEm.toFixed(4)+'em + '+exitPx.toFixed(1)+'px),0,0)';
+
+  var rect=box.getBoundingClientRect();
+  stackEl.style.left=rect.left+'px';
+  stackEl.style.top=rect.top+'px';
+  stackEl.style.width=rect.width+'px';
+  stackEl.style.height=rect.height+'px';
+  if(t>3300)stackEl.style.opacity=(1-clamp01((t-3300)/350)).toFixed(3);
+
+  /* Phase 3: 4-card 3D fanned stack peel-in (1280ms - 2200ms) */
+  for(var c=0;c<cards.length;c++){
+   var cd=cards[c];
+   var ct=clamp01((t-(1280+c*210))/560);
+   var ce=easeOutExpo(ct);
+   var inv=1-ce;
+   var dx=cd.spec.dir*inv*110 + cd.spec.tx*ce;
+   var dy=-inv*140 + cd.spec.ty*ce;
+   var dz=inv*220;
+   var rz=cd.spec.dir*inv*22 + cd.spec.rot*ce;
+   var ry=cd.spec.dir*inv*34;
+   var rx=inv*54;
+   cd.el.style.opacity=clamp01(ct*1.6).toFixed(3);
+   cd.el.style.transform='translate('+dx.toFixed(2)+'%,'+dy.toFixed(2)+'%) translate3d(0,0,'+dz.toFixed(1)+'px) rotate('+rz.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) rotateX('+rx.toFixed(2)+'deg)';
+  }
+
+  /* Phase 4 & 5: Hero media card peel-in (2200ms - 3100ms) + Full-viewport expansion (3100ms - 3950ms) */
+  var mt=clamp01((t-2200)/680);
+  var me=easeOutExpo(mt);
+  var exp=clamp01((t-3100)/820);
+  var ee=easeInOutCubic(exp);
+  if(t>=2200){
+   mediaEl.style.opacity=clamp01(mt*1.8).toFixed(3);
+   if(exp<=0){
+    mediaEl.style.left=rect.left+'px';
+    mediaEl.style.top=rect.top+'px';
+    mediaEl.style.width=rect.width+'px';
+    mediaEl.style.height=rect.height+'px';
+    var minv=1-me;
+    mediaEl.style.transform='perspective(2400px) translate('+(-minv*80).toFixed(2)+'%,'+(-minv*105).toFixed(2)+'%) translate3d(0,0,'+(minv*180).toFixed(1)+'px) rotate('+(minv*18).toFixed(2)+'deg) rotateY('+(minv*26).toFixed(2)+'deg) rotateX('+(minv*44).toFixed(2)+'deg)';
+   }else{
+    var curL=rect.left*(1-ee);
+    var curT=rect.top*(1-ee);
+    var curW=rect.width+(vw-rect.width)*ee;
+    var curH=rect.height+(vh-rect.height)*ee;
+    mediaEl.style.left=curL.toFixed(1)+'px';
+    mediaEl.style.top=curT.toFixed(1)+'px';
+    mediaEl.style.width=curW.toFixed(1)+'px';
+    mediaEl.style.height=curH.toFixed(1)+'px';
+    mediaEl.style.transform='perspective(2400px)';
+    mediaEl.style.boxShadow='inset 0 0 0 '+(3*(1-ee)).toFixed(2)+'px rgba(255,255,255,.92)';
+   }
+  }
+
+  if(t<4000){requestAnimationFrame(tick);}
+  else{finishIntro();}
+ }
+ requestAnimationFrame(tick);
+})();
 
  /* WebGL Cloth Wind + Cursor Effect */
  var canvas=document.getElementById('heroClothCanvas');
