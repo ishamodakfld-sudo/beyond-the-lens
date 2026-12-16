@@ -438,7 +438,22 @@ header:not(.scrolled){background:rgba(251,244,238,.96);box-shadow:0 1px 0 var(--
 }
 </style></head><body>
 
-<div id="progress"></div><header id="hdr"><div class="topbar">✦ Christmas content season is here — Christmas Duo backdrops ₹1,899 · workshop slots before 25 Dec<button onclick="goChristmas()">See Christmas Picks →</button></div><nav class="nav">
+<div class="paper-preloader" id="paperPreloader" aria-hidden="true">
+  <div class="pp-stage">
+    <div class="pp-wordmark">
+      <span class="pp-word left">BEYOND</span>
+      <span class="pp-word right">THE LENS</span>
+    </div>
+    <div class="pp-frame">
+      <div class="pp-card" style="--tilt:-6deg"><img src="assets/img-04.jpg" alt=""></div>
+      <div class="pp-card" style="--tilt:5deg"><img src="assets/img-03.jpg" alt=""></div>
+      <div class="pp-card" style="--tilt:-4deg"><img src="assets/img-05.jpg" alt=""></div>
+      <div class="pp-card" style="--tilt:6deg"><img src="assets/img-06.jpg" alt=""></div>
+      <div class="pp-card" style="--tilt:-3deg"><img src="assets/img-07.jpg" alt=""></div>
+      <div class="pp-card is-last" style="--tilt:0deg"><img src="assets/img-02.jpg" alt=""></div>
+    </div>
+  </div>
+</div><div class="topbar">✦ Christmas content season is here — Christmas Duo backdrops ₹1,899 · workshop slots before 25 Dec<button onclick="goChristmas()">See Christmas Picks →</button></div><nav class="nav">
 <a class="logo" href="#" onclick="go('home');return false" aria-label="Beyond The Lens — home"><img src="assets/img-01.png" alt="Beyond The Lens Store logo" loading="eager" decoding="async"></a>
 <div class="links" id="links">
 <button data-v="home" class="on" onclick="go('home')">Home</button>
@@ -978,10 +993,27 @@ if(cameraCursor&&matchMedia('(hover:hover) and (pointer:fine)').matches){
  document.addEventListener('pointerleave',function(e){if(e.target===document)cameraCursor.classList.remove('is-visible')});
 }
 
-/* Fast Hero Reveal */
+/* Paper Hero Preloader */
 (function(){
+ var pre=document.getElementById('paperPreloader');
  var hero=document.getElementById('heroSection');
- if(hero)requestAnimationFrame(function(){hero.classList.add('hero-ready');});
+ var cards=pre?pre.querySelectorAll('.pp-card'):[];
+ function finishIntro(){
+  document.body.style.overflow='';
+  if(hero)hero.classList.add('hero-ready');
+  if(pre){pre.classList.add('is-done');setTimeout(function(){pre.style.display='none'},750);}
+ }
+ if(!pre){finishIntro();}
+ else{
+  document.body.style.overflow='hidden';
+  setTimeout(function(){pre.classList.add('step-gap');},420);
+  cards.forEach(function(c,i){
+   setTimeout(function(){c.classList.add('is-in');},780+i*230);
+  });
+  var zoomAt=780+cards.length*230+240;
+  setTimeout(function(){pre.classList.add('step-zoom');},zoomAt);
+  setTimeout(finishIntro,zoomAt+820);
+ }
 })();
 
  /* WebGL Cloth Wind + Cursor Effect */
