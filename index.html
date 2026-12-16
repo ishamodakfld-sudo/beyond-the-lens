@@ -900,6 +900,7 @@ function flyToCart(btn){
  function target(){var n=new Date(),t=new Date(n.getFullYear(),11,25);if(n>t)t=new Date(n.getFullYear()+1,11,25);return t}
  function pad(v){return (v<10?'0':'')+v}
  function tick(){
+  if(!$('cdD'))return;
   var diff=Math.max(0,target()-new Date());
   $('cdD').textContent=Math.floor(diff/864e5);
   $('cdH').textContent=pad(Math.floor(diff/36e5)%24);
@@ -911,7 +912,7 @@ function flyToCart(btn){
 })();
 /* snowfall */
 var snowOn=!REDUCED,snowRAF=null;
-function toggleSnow(){snowOn=!snowOn;$('snowToggle').textContent=snowOn?'❄ Snow: On':'❄ Snow: Off';if(snowOn)startSnow();else{cancelAnimationFrame(snowRAF);var c=$('snow');c.getContext('2d').clearRect(0,0,c.width,c.height)}}
+function toggleSnow(){snowOn=!snowOn;if($('snowToggle'))$('snowToggle').textContent=snowOn?'❄ Snow: On':'❄ Snow: Off';if(snowOn)startSnow();else{cancelAnimationFrame(snowRAF);var c=$('snow');c.getContext('2d').clearRect(0,0,c.width,c.height)}}
 function startSnow(){
  var c=$('snow'),ctx=c.getContext('2d'),sec=$('christmas'),flakes=[];
  function size(){c.width=sec.offsetWidth;c.height=sec.offsetHeight}
@@ -931,7 +932,7 @@ function startSnow(){
  snowRAF=requestAnimationFrame(frame);
  window.addEventListener('resize',size);
 }
-if(snowOn)startSnow();else $('snowToggle').textContent='❄ Snow: Off';
+if(snowOn)startSnow();else if($('snowToggle'))$('snowToggle').textContent='❄ Snow: Off';
 /* second marquee */
 var mq2Items=['120+ Brands Shot For','Shooting Since 2018','Studio Launched 2020','Goregaon West, Mumbai','@beyondthelens'];
 var mq2HTML=mq2Items.map(function(s){return '<span>'+s+'</span><i>✦</i>'}).join('');
