@@ -430,13 +430,25 @@ header:not(.scrolled){background:rgba(251,244,238,.96);box-shadow:0 1px 0 var(--
 .hero-stats>div{text-align:left}
 .hero-stats b{display:block;font-size:clamp(20px,2.4vw,30px);line-height:1.1;color:#fff}
 .hero-stats span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(251,244,238,.75)}
+
+/* Transparent header over the full-screen hero (exact Framer-style reveal):
+   loader fades -> header sits transparently on the hero image;
+   on scroll it becomes solid ivory with the Christmas topbar. */
+header#hdr{position:fixed;top:0;left:0;right:0;z-index:120;transition:background .45s ease,box-shadow .45s ease,color .45s ease}
+header#hdr:not(.scrolled):not(.solid){background:transparent!important;box-shadow:none!important;color:#fff!important}
+header#hdr:not(.scrolled):not(.solid) .topbar{display:none!important}
+header#hdr:not(.scrolled):not(.solid) .links button{color:#fff!important}
+header#hdr:not(.scrolled):not(.solid) .burger{color:#fff}
+header#hdr:not(.scrolled):not(.solid) .logo{background:rgba(251,244,238,.94);border-radius:14px;padding:5px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+header#hdr.scrolled,header#hdr.solid{background:rgba(251,244,238,.96)!important;color:var(--ink)!important;backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+@media(max-width:900px){header#hdr .links button{color:var(--ink)!important}}
 </style></head><body>
 
 <div class="pp-loader" id="ppLoader" aria-hidden="true">
   <div class="pp-wordmark"><span class="pp-word pp-left">Beyond</span><span class="pp-word pp-right">The Lens</span></div>
   <div class="pp-frame" id="ppFrame"></div>
   <p class="pp-caption">Food · Product · Interior — Mumbai</p>
-</div><div class="topbar">✦ Christmas content season is here — Christmas Duo backdrops ₹1,899 · workshop slots before 25 Dec<button onclick="goChristmas()">See Christmas Picks →</button></div><nav class="nav">
+</div><header id="hdr"><div class="topbar">✦ Christmas content season is here — Christmas Duo backdrops ₹1,899 · workshop slots before 25 Dec<button onclick="goChristmas()">See Christmas Picks →</button></div><nav class="nav">
 <a class="logo" href="#" onclick="go('home');return false" aria-label="Beyond The Lens — home"><img src="assets/img-01.png" alt="Beyond The Lens Store logo" loading="eager" decoding="async"></a>
 <div class="links" id="links">
 <button data-v="home" class="on" onclick="go('home')">Home</button>
@@ -741,7 +753,7 @@ function go(v){
  document.querySelectorAll('.view').forEach(function(e){e.classList.remove('on')});
  $('view-'+v).classList.add('on');
  document.querySelectorAll('#links button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
- $('links').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});initReveal();
+ $('links').classList.remove('open');var hdr=$('hdr');if(hdr)hdr.classList.toggle('solid',v!=='home');window.scrollTo({top:0,behavior:'smooth'});initReveal();
 }
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2600)}
 function prodCard(p,i){
