@@ -1112,7 +1112,8 @@ if(cameraCursor&&matchMedia('(hover:hover) and (pointer:fine)').matches){
    }
   }
 
-  if(t<4000){requestAnimationFrame(tick);}
+  if(t>=3550&&hero&&!hero.classList.contains('hero-ready')){hero.classList.add('hero-ready');}
+  if(t<3950){requestAnimationFrame(tick);}
   else{finishIntro();}
  }
  requestAnimationFrame(tick);
