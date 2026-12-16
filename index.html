@@ -5,14 +5,17 @@
 <meta name="description" content="Beyond The Lens Studio, Goregaon West, Mumbai. Food, product and interior photography & videography, photography backdrops, props and hands-on workshops.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Clash Display";src:url("assets/fonts/clash-display/ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Variable.woff2") format("woff2");font-weight:200 700;font-style:normal;font-display:swap}
 *{box-sizing:border-box;margin:0}[hidden]{display:none!important}html{scroll-behavior:smooth}
 :root{--ink:#2b0d0f;--paper:#fbf4ee;--cream:#fffaf6;--amber:#a61e22;--copper:#701010;--red:#a61e22;--maroon:#701010;--blush:#f0b0b0;--blush-soft:#f9e6e2;--line:#ecd9d2;--mut:#7a5c5c}
 ::selection{background:var(--blush);color:var(--maroon)}
-body{font-family:Nunito,system-ui,sans-serif;background:var(--paper);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+body{font-family:"Clash Display",system-ui,sans-serif;font-weight:400;background:var(--paper);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
 img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #d8716d;outline-offset:3px}
-h1,h2,h3,.serif{font-family:"Bebas Neue",sans-serif;font-weight:400;letter-spacing:.03em;line-height:.95}
-.stats b,.cd b,.price{font-family:"Bebas Neue",sans-serif;letter-spacing:.04em}
+h1,h2,h3,.serif{font-family:"Clash Display",sans-serif;font-weight:700;letter-spacing:-.01em;line-height:.96}
+.stats b,.cd b,.price{font-family:"Clash Display",sans-serif;font-weight:700;letter-spacing:.01em}
+p,.lead,.note,.hero-copy>p,.sec-head p,.svc p,.prod p,.ws p,.split p,.stats span{font-family:"Clash Display",system-ui,sans-serif;font-weight:400}
+em,i,.hero h1 em,.marquee div{font-style:normal!important}
 .wrap{max-width:1350px;margin:auto;padding:0 22px}
 .btn{display:inline-flex;align-items:center;gap:9px;background:var(--maroon);color:#fff;padding:14px 22px;border-radius:999px;border:1px solid var(--maroon);font-weight:700;font-size:14px;transition:.3s;min-height:48px}
 .btn:hover{background:var(--amber);border-color:var(--amber);transform:translateY(-2px)}
@@ -387,7 +390,7 @@ header:not(.scrolled){background:rgba(251,244,238,.96);box-shadow:0 1px 0 var(--
 .ir-loader{position:fixed;inset:0;z-index:200;overflow:hidden;background:radial-gradient(ellipse at 78% 78%,#e60000 0%,#680000 38%,#1a0000 72%,#000 100%);display:flex;align-items:center;justify-content:center;pointer-events:auto;transition:opacity .5s ease,visibility .5s ease}
 .ir-loader.is-done{opacity:0;visibility:hidden;pointer-events:none}
 .ir-wordmark-wrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding:0 4vw}
-.ir-wordmark{display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue",sans-serif;font-size:clamp(46px,10vw,136px);line-height:1;letter-spacing:-.02em;color:#fff;white-space:nowrap;user-select:none}
+.ir-wordmark{display:flex;align-items:center;justify-content:center;font-family:"Clash Display",sans-serif;font-weight:700;font-size:clamp(46px,10vw,136px);line-height:1;letter-spacing:-.02em;color:#fff;white-space:nowrap;user-select:none}
 .ir-half{display:inline-flex;will-change:transform}
 .ir-letter-mask{display:inline-block;padding:.14em 0;margin:-.14em 0;overflow:hidden}
 .ir-letter{display:inline-block;transform:translate3d(0,1.4em,0);will-change:transform}
